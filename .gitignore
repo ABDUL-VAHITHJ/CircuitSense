@@ -3,3 +3,8 @@ dist
 .env
 .env.local
 dist-standalone
+.env*.local
+*.log
+.DS_Store
+Thumbs.db
+coverage
