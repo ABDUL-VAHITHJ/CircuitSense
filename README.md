@@ -1,12 +1,12 @@
-# CircuitSense
+# ⚡ CircuitSense
 
 **See it · fix it · understand it.**
 
-**Try it in your browser:** [abdul-vahithj.github.io/CircuitSense](https://abdul-vahithj.github.io/CircuitSense/) (the offline version: editor, examples and every solving method; image reading and the tutor chat need the [full app](#run-the-full-app-on-your-computer))
+**Try it in your browser:** [abdul-vahithj.github.io/CircuitSense](https://abdul-vahithj.github.io/CircuitSense/) (the offline version: editor, examples and every solving method; image reading and the tutor chat need the [full app](#-run-the-full-app-on-your-computer))
 
 CircuitSense is a circuit analysis tool for engineering students. Upload a picture of a circuit (or draw one), check and correct the schematic it builds, pick what to find and which method to use, and get a beginner-friendly, step-by-step textbook solution.
 
-### The problem it solves
+### 🎯 The problem it solves
 
 When students get stuck on a circuit, they usually paste a screenshot into an AI chatbot. The AI often misreads the picture: it misses a wire, swaps a value or invents a part. Then it solves the wrong circuit and gives a confident wrong answer, with no easy way to see where it went wrong.
 
@@ -17,7 +17,7 @@ CircuitSense fixes that by putting the student in control:
 - **The math isn't left to AI.** A built-in exact solver does every calculation, so the numbers are always worked out from the circuit you confirmed.
 - **You learn the method.** The solution is written the way a textbook would (nodal, mesh, Thevenin and more), step by step, so you understand how to get the answer and not just what it is.
 
-## How it works
+## 🔧 How it works
 
 1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit ("find the current in the 6 Ω resistor using mesh analysis") is picked up too.
 2. **Fix.** AI can misread a picture, so you can drag, add, delete and re-value any part. Your picture stays visible next to the drawing so you can compare.
@@ -26,7 +26,7 @@ CircuitSense fixes that by putting the student in control:
 
 The tutor chat can explain any step in simpler words, change values ("R2 should be 5 Ω"), or set the method and target for you.
 
-### What it can solve
+### 🧮 What it can solve
 
 Pick the **analysis** on the left (step 2), then *what to find* and the *method*.
 
@@ -48,7 +48,7 @@ Pick the **analysis** on the left (step 2), then *what to find* and the *method*
 | Superposition | One independent source at a time, then add. Dependent sources always stay on. Sources at **different frequencies** (for example DC + AC) are added in the time domain, and their average powers add |
 | Series-parallel | R_eq, total current, voltage/current dividers back down. Bridges that are not series-parallel are opened up with a **delta-wye (Δ-Y) conversion**. For capacitors only with one battery: C_eq, Q = C_eq·V, then series parts share the charge and parallel parts share the voltage |
 
-### Textbook methods used automatically
+### 📚 Textbook methods used automatically
 
 There are no extra buttons for these. CircuitSense recognises when they apply and puts them into the solution on its own:
 
@@ -64,7 +64,7 @@ There are no extra buttons for these. CircuitSense recognises when they apply an
 
 You can find: all node voltages and branch values, the current, voltage or power of any element, the voltage at a node, a Thevenin or Norton equivalent, the maximum power transfer load, the equivalent resistance or impedance between two nodes, a transient response, or two-port parameters. Every answer ends with a power-balance check (Tellegen's theorem with complex power in AC).
 
-### Parts
+### 🔌 Parts
 
 | Part | Notes |
 |---|---|
@@ -77,11 +77,11 @@ You can find: all node voltages and branch values, the current, voltage or power
 | Short circuit / open circuit | Zero-ohm link or a break, for textbook "short this branch" questions |
 | Transformer | **Ideal** (turns ratio n = N₂/N₁) or **coupled coils** (L₁, L₂ and mutual inductance M, with k = M/√(L₁L₂) shown). Dots mark the polarity; flip the secondary in the inspector |
 
-### Light and dark mode
+### 🌗 Light and dark mode
 
 Click the sun/moon switch at the top right. Your choice is remembered. The first time, CircuitSense follows your system setting.
 
-## Quickest way: the single-file offline version
+## 🚀 Quickest way: the single-file offline version
 
 Double-click **`circuitsense.html`** and it opens in your browser (Chrome, Edge or Firefox). No install, no internet, no account. The schematic editor, all examples and every solving method with full step-by-step working are inside that one file. Your last circuit is remembered by the browser.
 
@@ -89,7 +89,7 @@ Image *reading* and the tutor chat need the full app below (browsers don't let a
 
 To rebuild that file yourself: `npm run build:standalone` (output: `dist-standalone/circuitsense.html`).
 
-## Run the full app on your computer
+## 💻 Run the full app on your computer
 
 You need **Node.js 20 or newer** (https://nodejs.org).
 
@@ -104,7 +104,7 @@ Then open http://127.0.0.1:5173 in your browser.
 
 The editor, the examples and the solver work straight away with no account needed.
 
-### Turn on the AI features (image reading + tutor chat)
+### 🤖 Turn on the AI features (image reading + tutor chat)
 
 The AI calls run on your own computer and use your Anthropic account. Pick one:
 
@@ -118,7 +118,7 @@ Restart `npm run dev` afterwards. The pill at the top right turns green ("AI rea
 
 Privacy: your key is only read by the small local server inside `npm run dev`. It is never sent to the browser, and nothing is uploaded anywhere except the image or chat message you send to Claude.
 
-### Keeping API costs low
+### 💰 Keeping API costs low
 
 - **Solving is free.** Every calculation and every step is done on your computer by the built-in solver. Only *reading an image* and *chat messages* use API credits.
 - **Image reading** uses Claude Opus 5.5 (the most accurate, a few cents per image). Re-use a circuit you already uploaded instead of uploading it again; it is saved in your browser automatically.
@@ -126,7 +126,7 @@ Privacy: your key is only read by the small local server inside `npm run dev`. I
 - **Set a spending limit** so you can never be surprised: in the Claude Console (https://platform.claude.com, formerly console.anthropic.com) open **Settings → Limits** and set a monthly spend limit. Buying prepaid credits with auto-reload turned off (under **Billing**) is a second safety net. When a limit is reached, requests stop and CircuitSense shows the error instead of spending more.
 - The **Usage** page in the same console shows what you've spent so far.
 
-## Using the editor
+## ✏️ Using the editor
 
 | Tool | Key | How |
 |---|---|---|
@@ -160,11 +160,18 @@ Undo/redo: Ctrl+Z / Ctrl+Y. Delete key removes the selected part. You can type v
 
 Wires connect wherever an end touches another end or lands on a wire. Red hollow dots show ends that are not connected to anything. Node names (A, B, 0…) update live.
 
-## Examples
+## 📂 Examples
 
-*Load an example…* has textbook circuits for every feature: the original resistor circuits and Millman's theorem, plus groups for **capacitors and inductors in DC** (series capacitors on a battery, a capacitor network with charge and energy, parallel inductors), **dependent sources, op-amps and diodes** (VCCS, CCVS Thevenin, inverting and non-inverting amplifiers, which diode conducts, DC maximum power), **AC steady state** (series RLC at 50 Hz, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y), **transients** (RC charging, RL switch opening, series RLC step response) and **two-port networks** (T network). Each one loads with a sensible analysis, target and method.
+*Load an example…* has textbook circuits for every feature. Each one loads with a sensible analysis, target and method.
 
-## Features and roadmap
+- **Resistor circuits:** the original examples, plus Millman's theorem
+- **Capacitors and inductors in DC:** series capacitors on a battery, a capacitor network with charge and energy, parallel inductors
+- **Dependent sources, op-amps and diodes:** VCCS, CCVS Thevenin, inverting and non-inverting amplifiers, which diode conducts, DC maximum power
+- **AC steady state:** series RLC at 50 Hz, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y
+- **Transients:** RC charging, RL switch opening, series RLC step response
+- **Two-port networks:** T network
+
+## 🗺️ Features and roadmap
 
 **Available in v1.6**
 - Schematic editor with all the parts listed above, undo/redo, examples, light and dark mode
@@ -179,7 +186,7 @@ Wires connect wherever an end touches another end or lands on a wire. Red hollow
 - Transients with AC sources
 - A hosted version of the full app, so image reading and the tutor chat work online without any setup
 
-### Current limits
+### ⚠️ Current limits
 
 - Diodes and op-amps are ideal (no 0.7 V drop or saturation). For a constant-drop model, add a 0.7 V source in series with the diode.
 - Transients cover one switching event at t = 0 with DC (or step) sources, up to second order. AC sources in a transient circuit are not supported.
@@ -188,7 +195,7 @@ Wires connect wherever an end touches another end or lands on a wire. Red hollow
 - Three-phase is recognised for Y-connected sources with a common neutral. A Δ-connected source can be drawn and solved, but it does not get the three-phase summary.
 - Mesh analysis and series-parallel work for resistor circuits drawn without crossing wires. For anything else CircuitSense tells you and uses nodal analysis instead.
 
-## For developers
+## 🛠️ For developers
 
 ```
 server/ai.ts            Claude calls (image -> circuit JSON, tutor chat) with structured outputs
@@ -221,6 +228,6 @@ npm start         # serve the production build (AI routes included)
 
 Models: image reading uses `claude-opus-5-5` (effort `high`), the tutor chat uses `claude-sonnet-5-5` (effort `low`). Change them with `CIRCUITSENSE_IMAGE_MODEL`, `CIRCUITSENSE_IMAGE_EFFORT`, `CIRCUITSENSE_CHAT_MODEL` and `CIRCUITSENSE_CHAT_EFFORT` in `.env.local`. Requests use server-side refusal fallbacks (`fallbacks: "default"`).
 
-## License
+## 📄 License
 
 [MIT](LICENSE) © 2026 Abdul Vahith J
