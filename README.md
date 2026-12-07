@@ -1,7 +1,19 @@
 # CircuitSense
 
 **See it · fix it · understand it.**
-Upload a picture of a circuit, check the schematic CircuitSense draws from it, fix anything it got wrong, choose what to find and which method to use, and get a beginner-friendly, step-by-step textbook solution.
+
+CircuitSense is a circuit analysis tool for engineering students. Upload a picture of a circuit (or draw one), check and correct the schematic it builds, pick what to find and which method to use, and get a beginner-friendly, step-by-step textbook solution.
+
+### The problem it solves
+
+When students get stuck on a circuit, they usually paste a screenshot into an AI chatbot. The AI often misreads the picture: it misses a wire, swaps a value or invents a part. Then it solves the wrong circuit and gives a confident wrong answer, with no easy way to see where it went wrong.
+
+CircuitSense fixes that by putting the student in control:
+
+- **You see what the AI read.** The picture becomes an editable schematic, shown next to your original image so you can compare.
+- **You fix it in seconds.** Drag, add, delete, rename or re-value any part before solving. A misread is a quick correction, not a wrong answer.
+- **The math isn't left to AI.** A built-in exact solver does every calculation, so the numbers are always worked out from the circuit you confirmed.
+- **You learn the method.** The solution is written the way a textbook would (nodal, mesh, Thevenin and more), step by step, so you understand how to get the answer and not just what it is.
 
 > 🚧 **Work in progress.** CircuitSense is still under active development (current version: v1.6). The solver and editor work and are covered by tests, but expect rough edges, missing features and changes between versions. See [Project status](#project-status) for what works today and what isn't done yet. Bug reports and suggestions are welcome.
 
@@ -10,7 +22,7 @@ Upload a picture of a circuit, check the schematic CircuitSense draws from it, f
 1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit ("find the current in the 6 Ω resistor using mesh analysis") is picked up too.
 2. **Fix.** AI can misread a picture, so you can drag, add, delete and re-value any part. Your picture stays visible next to the drawing so you can compare.
 3. **Choose.** Pick *what to find* and the *method* on the left, or just type it in the tutor chat.
-4. **Run.** A built-in exact solver (not the AI) does every calculation, so the numbers come from exact math, not from AI guesses. Then it writes the working the way a textbook would: KCL/KVL equations, clearing fractions, Cramer's rule, divider rules, and a power-balance check at the end. Hover over a step and the parts it uses light up on the circuit.
+4. **Run.** A built-in exact solver (not the AI) does every calculation exactly. Then it writes the working the way a textbook would: KCL/KVL equations, clearing fractions, Cramer's rule, divider rules, and a power-balance check at the end. Hover over a step and the parts it uses light up on the circuit.
 
 The tutor chat can explain any step in simpler words, change values ("R2 should be 5 Ω"), or set the method and target for you.
 
@@ -160,12 +172,11 @@ CircuitSense is a work in progress. Here is where it stands in v1.6.
 - Schematic editor with all the parts listed above, undo/redo, examples, light and dark mode
 - DC, AC (phasor), transient and two-port analysis with step-by-step textbook working
 - Nodal, mesh, Thevenin/Norton, maximum power, superposition and series-parallel methods
-- Reading a circuit from a photo or screenshot, and the tutor chat (needs the full app and an Anthropic account)
+- Reading a circuit from a photo or screenshot into an editable schematic you can correct before solving, plus the tutor chat (needs the full app and an Anthropic account)
 - The single-file offline version (`circuitsense.html`)
 - Automated tests that check every method against the exact solver
 
 **Still in progress**
-- Image reading can misread parts or values, especially on messy photos or hand-drawn circuits, so always check the schematic before solving
 - Some of the limits below, such as diodes with a real voltage drop and transients with AC sources
 - No hosted online version yet: you run it on your own computer
 
