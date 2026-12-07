@@ -2,7 +2,7 @@
 
 **See it · fix it · understand it.**
 
-**Try it in your browser:** https://abdul-vahithj.github.io/CircuitSense/ (the offline version: editor, examples and every solving method; image reading and the tutor chat need the [full app](#run-the-full-app-on-your-computer))
+**Try it in your browser:** [abdul-vahithj.github.io/CircuitSense](https://abdul-vahithj.github.io/CircuitSense/) (the offline version: editor, examples and every solving method; image reading and the tutor chat need the [full app](#run-the-full-app-on-your-computer))
 
 CircuitSense is a circuit analysis tool for engineering students. Upload a picture of a circuit (or draw one), check and correct the schematic it builds, pick what to find and which method to use, and get a beginner-friendly, step-by-step textbook solution.
 
