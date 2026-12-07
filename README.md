@@ -34,7 +34,7 @@ Pick the **analysis** on the left (step 2), then *what to find* and the *method*
 |---|---|
 | **Auto** (default) | Recognises the problem and picks for you, then says why at the top of the solution: a switch that moves or a source that turns on at t = 0 with a capacitor or inductor → **Transient**; a source with its own frequency or a phase angle, or a transformer → **AC** at that frequency; otherwise → **DC** |
 | **DC** | Steady DC. Capacitors act as open circuits, inductors as short circuits. Works with every part, including dependent sources, op-amps, ideal diodes and switches |
-| **AC (phasors)** | Sinusoidal steady state at a frequency you choose (Hz or rad/s). Impedances Z_R = R, Z_L = jωL, Z_C = 1/(jωC). Answers as magnitude∠angle, rectangular form, and i(t) / v(t). Powers P, Q, S and power factor, using peak or RMS phasors |
+| **AC (phasors)** | Sinusoidal steady state at a frequency you choose (Hz or rad/s). Answers as magnitude∠angle, rectangular form, and i(t) / v(t). Powers P, Q, S and power factor, using peak or RMS phasors |
 | **Transient** | Switching at t = 0 or a step source, for RC, RL and RLC circuits (first and second order): initial values at 0⁻ and 0⁺, final value, τ (or α, ω₀, ω_d with the damping case), the full expression for v(t) or i(t), and a plot |
 | **Two-port** | Z, Y, h, g and ABCD (transmission) parameters between two ports you choose, plus reciprocity and symmetry checks |
 
@@ -44,9 +44,9 @@ Pick the **analysis** on the left (step 2), then *what to find* and the *method*
 | Nodal analysis | Reference node, known nodes, KCL per node, **supernodes**. With dependent sources, op-amps, transformers or phasors it uses modified nodal analysis and shows every equation |
 | Mesh analysis | Meshes found from your drawing, clockwise currents, **supermeshes** (resistor circuits) |
 | Thevenin / Norton | V_th and R_th (DC) or V_th and Z_th (AC). Uses a **test source** when there are dependent sources, with a short-circuit check |
-| Maximum power transfer | DC: R_L = R_th and P_max = V_th²/4R_th. AC: conjugate match Z_L = Z_th*, plus the best purely resistive load R_L = abs(Z_th). Includes a P vs R_L plot |
+| Maximum power transfer | The best load and the maximum power, for DC and AC (including the best purely resistive load). Includes a power vs load plot |
 | Superposition | One independent source at a time, then add. Dependent sources always stay on. Sources at **different frequencies** (for example DC + AC) are added in the time domain, and their average powers add |
-| Series-parallel | R_eq, total current, voltage/current dividers back down. Bridges that are not series-parallel are opened up with a **delta-wye (Δ-Y) conversion**. For capacitors only with one battery: C_eq, Q = C_eq·V, then series parts share the charge and parallel parts share the voltage |
+| Series-parallel | R_eq, total current, voltage/current dividers back down. Bridges that are not series-parallel are opened up with a **delta-wye (Δ-Y) conversion**. Capacitor-only circuits with one battery are solved by charge sharing |
 
 ### 📚 Textbook methods used automatically
 
@@ -75,7 +75,7 @@ You can find: all node voltages and branch values, the current, voltage or power
 | Ideal diode | On = short, off = open. CircuitSense assumes a state, solves, and checks it, then shows that check |
 | Switch | Open or closed now, and its position before t = 0 for transients |
 | Short circuit / open circuit | Zero-ohm link or a break, for textbook "short this branch" questions |
-| Transformer | **Ideal** (turns ratio n = N₂/N₁) or **coupled coils** (L₁, L₂ and mutual inductance M, with k = M/√(L₁L₂) shown). Dots mark the polarity; flip the secondary in the inspector |
+| Transformer | **Ideal** (turns ratio) or **coupled coils** (self and mutual inductance, with the coupling coefficient shown). Dots mark the polarity; flip the secondary in the inspector |
 
 ### 🌗 Light and dark mode
 
@@ -167,7 +167,7 @@ Wires connect wherever an end touches another end or lands on a wire. Red hollow
 - **Resistor circuits:** the original examples, plus Millman's theorem
 - **Capacitors and inductors in DC:** series capacitors on a battery, a capacitor network with charge and energy, parallel inductors
 - **Dependent sources, op-amps and diodes:** VCCS, CCVS Thevenin, inverting and non-inverting amplifiers, which diode conducts, DC maximum power
-- **AC steady state:** series RLC at 50 Hz, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y
+- **AC steady state:** series RLC, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y
 - **Transients:** RC charging, RL switch opening, series RLC step response
 - **Two-port networks:** T network
 
