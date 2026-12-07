@@ -3,12 +3,14 @@
 **See it · fix it · understand it.**
 Upload a picture of a circuit, check the schematic CircuitSense draws from it, fix anything it got wrong, choose what to find and which method to use, and get a beginner-friendly, step-by-step textbook solution.
 
+> 🚧 **Work in progress.** CircuitSense is still under active development (current version: v1.6). The solver and editor work and are covered by tests, but expect rough edges, missing features and changes between versions. See [Project status](#project-status) for what works today and what isn't done yet. Bug reports and suggestions are welcome.
+
 ## How it works
 
 1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit ("find the current in the 6 Ω resistor using mesh analysis") is picked up too.
 2. **Fix.** AI can misread a picture, so you can drag, add, delete and re-value any part. Your picture stays visible next to the drawing so you can compare.
 3. **Choose.** Pick *what to find* and the *method* on the left, or just type it in the tutor chat.
-4. **Run.** A built-in exact solver (not the AI) does every calculation, so the numbers are always correct. Then it writes the working the way a textbook would: KCL/KVL equations, clearing fractions, Cramer's rule, divider rules, and a power-balance check at the end. Hover over a step and the parts it uses light up on the circuit.
+4. **Run.** A built-in exact solver (not the AI) does every calculation, so the numbers come from exact math, not from AI guesses. Then it writes the working the way a textbook would: KCL/KVL equations, clearing fractions, Cramer's rule, divider rules, and a power-balance check at the end. Hover over a step and the parts it uses light up on the circuit.
 
 The tutor chat can explain any step in simpler words, change values ("R2 should be 5 Ω"), or set the method and target for you.
 
@@ -80,7 +82,8 @@ To rebuild that file yourself: `npm run build:standalone` (output: `dist-standal
 You need **Node.js 20 or newer** (https://nodejs.org).
 
 ```bash
-cd circuitsense
+git clone https://github.com/ABDUL-VAHITHJ/CircuitSense.git
+cd CircuitSense
 npm install
 npm run dev
 ```
@@ -149,7 +152,24 @@ Wires connect wherever an end touches another end or lands on a wire. Red hollow
 
 *Load an example…* has textbook circuits for every feature: the original resistor circuits and Millman's theorem, plus groups for **capacitors and inductors in DC** (series capacitors on a battery, a capacitor network with charge and energy, parallel inductors), **dependent sources, op-amps and diodes** (VCCS, CCVS Thevenin, inverting and non-inverting amplifiers, which diode conducts, DC maximum power), **AC steady state** (series RLC at 50 Hz, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y), **transients** (RC charging, RL switch opening, series RLC step response) and **two-port networks** (T network). Each one loads with a sensible analysis, target and method.
 
-## Current limits
+## Project status
+
+CircuitSense is a work in progress. Here is where it stands in v1.6.
+
+**Working now**
+- Schematic editor with all the parts listed above, undo/redo, examples, light and dark mode
+- DC, AC (phasor), transient and two-port analysis with step-by-step textbook working
+- Nodal, mesh, Thevenin/Norton, maximum power, superposition and series-parallel methods
+- Reading a circuit from a photo or screenshot, and the tutor chat (needs the full app and an Anthropic account)
+- The single-file offline version (`circuitsense.html`)
+- Automated tests that check every method against the exact solver
+
+**Still in progress**
+- Image reading can misread parts or values, especially on messy photos or hand-drawn circuits, so always check the schematic before solving
+- Some of the limits below, such as diodes with a real voltage drop and transients with AC sources
+- No hosted online version yet: you run it on your own computer
+
+### Current limits
 
 - Diodes and op-amps are ideal (no 0.7 V drop or saturation). For a constant-drop model, add a 0.7 V source in series with the diode.
 - Transients cover one switching event at t = 0 with DC (or step) sources, up to second order. AC sources in a transient circuit are not supported.
@@ -190,3 +210,7 @@ npm start         # serve the production build (AI routes included)
 ```
 
 Models: image reading uses `claude-opus-5-5` (effort `high`), the tutor chat uses `claude-sonnet-5-5` (effort `low`). Change them with `CIRCUITSENSE_IMAGE_MODEL`, `CIRCUITSENSE_IMAGE_EFFORT`, `CIRCUITSENSE_CHAT_MODEL` and `CIRCUITSENSE_CHAT_EFFORT` in `.env.local`. Requests use server-side refusal fallbacks (`fallbacks: "default"`).
+
+## License
+
+[MIT](LICENSE) © 2026 Abdul Vahith J
