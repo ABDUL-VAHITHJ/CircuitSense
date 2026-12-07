@@ -19,7 +19,7 @@ CircuitSense fixes that by putting the student in control:
 
 ## 🔧 How it works
 
-1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit ("find the current in the 6 Ω resistor using mesh analysis") is picked up too.
+1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit is picked up too.
 2. **Fix.** AI can misread a picture, so you can drag, add, delete and re-value any part. Your picture stays visible next to the drawing so you can compare.
 3. **Choose.** Pick *what to find* and the *method* on the left, or just type it in the tutor chat.
 4. **Run.** A built-in exact solver (not the AI) does every calculation exactly. Then it writes the working the way a textbook would: KCL/KVL equations, clearing fractions, Cramer's rule, divider rules, and a power-balance check at the end. Hover over a step and the parts it uses light up on the circuit.
@@ -52,15 +52,15 @@ Pick the **analysis** on the left (step 2), then *what to find* and the *method*
 
 There are no extra buttons for these. CircuitSense recognises when they apply and puts them into the solution on its own:
 
-- **Capacitors in DC.** Capacitors in series share the same charge, so a battery with 30 µF and 20 µF in series gives 12 V and 18 V. Capacitor-only networks are solved the textbook way (C_eq, total charge, share it back out), and each capacitor also gets its charge Q = CV and stored energy W = ½CV². Inductors in DC get W = ½LI², and inductors in parallel share the current by flux conservation.
-- **Equivalent capacitance / inductance** between two nodes for networks of only capacitors or only inductors (remember: capacitors in parallel add).
-- **Millman's theorem** when there are only two main nodes and every branch is a source with a resistor (or a resistor, or a current source).
-- **Delta-wye (Δ-Y)** for equivalent resistance, capacitance or inductance of bridges.
-- **Transients with several capacitors or inductors.** Series/parallel C or L are combined first, then τ = R·C_eq or L_eq/R, and each part's own voltage or current is found back from its share.
-- **Resonance** in AC: series RLC (ω₀ = 1/√LC, Q = ω₀L/R, BW = R/L, |V_L| = |V_C| = Q|V|), parallel RLC (Q = R√(C/L), BW = 1/RC), or, for any other circuit, the frequency where the source sees a purely resistive load. It also says whether you are working below or above resonance.
-- **Frequency response.** For a current, voltage, power or node voltage in AC with one source, a log-frequency plot of that quantity. It names the filter type (low-pass, high-pass, band-pass, notch) and gives the −3 dB cut-off, or ω₁, ω₂, bandwidth and Q.
-- **Power factor and its correction.** With one AC voltage source and *all* (or the source's power) selected: S = P + jQ, pf lagging or leading, and the capacitor (or inductor) to put across the source for pf = 1 and pf = 0.95, with the line current before and after.
-- **Three-phase.** Three equal sources 120° apart with a common neutral are recognised as a Y source: line voltages (√3·V_p ∠30°), line currents, neutral current, total power, and whether the load is balanced.
+- **Capacitors and inductors in DC:** charge sharing, equivalent capacitance, stored energy
+- **Equivalent capacitance / inductance** between two nodes
+- **Millman's theorem** for circuits with two main nodes
+- **Delta-wye (Δ-Y) conversion** for bridge circuits
+- **Transients with several capacitors or inductors**
+- **Resonance** in series and parallel RLC circuits
+- **Frequency response** with filter type and cut-off frequency
+- **Power factor correction**
+- **Three-phase** (Y-connected) circuits
 
 You can find: all node voltages and branch values, the current, voltage or power of any element, the voltage at a node, a Thevenin or Norton equivalent, the maximum power transfer load, the equivalent resistance or impedance between two nodes, a transient response, or two-port parameters. Every answer ends with a power-balance check (Tellegen's theorem with complex power in AC).
 
