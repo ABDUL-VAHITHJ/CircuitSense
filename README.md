@@ -15,8 +15,6 @@ CircuitSense fixes that by putting the student in control:
 - **The math isn't left to AI.** A built-in exact solver does every calculation, so the numbers are always worked out from the circuit you confirmed.
 - **You learn the method.** The solution is written the way a textbook would (nodal, mesh, Thevenin and more), step by step, so you understand how to get the answer and not just what it is.
 
-> 🚧 **Work in progress.** CircuitSense is still under active development (current version: v1.6). The solver and editor work and are covered by tests, but expect rough edges, missing features and changes between versions. See [Project status](#project-status) for what works today and what isn't done yet. Bug reports and suggestions are welcome.
-
 ## How it works
 
 1. **Read.** Claude Opus 5.5 looks at your photo or screenshot and turns it into an editable schematic. Any question printed with the circuit ("find the current in the 6 Ω resistor using mesh analysis") is picked up too.
@@ -164,11 +162,9 @@ Wires connect wherever an end touches another end or lands on a wire. Red hollow
 
 *Load an example…* has textbook circuits for every feature: the original resistor circuits and Millman's theorem, plus groups for **capacitors and inductors in DC** (series capacitors on a battery, a capacitor network with charge and energy, parallel inductors), **dependent sources, op-amps and diodes** (VCCS, CCVS Thevenin, inverting and non-inverting amplifiers, which diode conducts, DC maximum power), **AC steady state** (series RLC at 50 Hz, AC maximum power, ideal transformer, DC + AC superposition, parallel RLC resonance, power factor correction, balanced three-phase Y-Y), **transients** (RC charging, RL switch opening, series RLC step response) and **two-port networks** (T network). Each one loads with a sensible analysis, target and method.
 
-## Project status
+## Features and roadmap
 
-CircuitSense is a work in progress. Here is where it stands in v1.6.
-
-**Working now**
+**Available in v1.6**
 - Schematic editor with all the parts listed above, undo/redo, examples, light and dark mode
 - DC, AC (phasor), transient and two-port analysis with step-by-step textbook working
 - Nodal, mesh, Thevenin/Norton, maximum power, superposition and series-parallel methods
@@ -176,9 +172,10 @@ CircuitSense is a work in progress. Here is where it stands in v1.6.
 - The single-file offline version (`circuitsense.html`)
 - Automated tests that check every method against the exact solver
 
-**Still in progress**
-- Some of the limits below, such as diodes with a real voltage drop and transients with AC sources
-- No hosted online version yet: you run it on your own computer
+**Planned improvements**
+- Diodes with a real forward voltage drop, and op-amp saturation
+- Transients with AC sources
+- A hosted version of the full app, so image reading and the tutor chat work online without any setup
 
 ### Current limits
 
